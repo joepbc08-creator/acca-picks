@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily acca picks</title>
+<meta name="claude:search" content="A football betting tips page with accumulator picks for each day, grouped by day tabs. Each bet shows total odds, what a stake returns, every selection with its price and kick-off, and the reasoning behind it. Looks like a pitch-green match programme with yellow highlights. Also known as acca tips, betting slip ideas or daily football predictions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pitch:#0f5132;--pitch2:#0b3d26;--line:rgba(255,255,255,.16);--chalk:#f4f7f2;--acc:#ffd23f;--bg:light-dark(#eef2ec,#0c130f);--card:light-dark(#fff,#151f19);--ink:light-dark(#101a13,#e6eee8);--mut:light-dark(#56635a,#94a49a);--bd:light-dark(#dbe2da,#25322a);--risk:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pitch);color:var(--chalk);background-image:linear-gradient(90deg,transparent 49.85%,var(--line) 50%,transparent 50.15%),radial-gradient(circle at 50% 120%,transparent 90px,var(--line) 91px,transparent 93px),repeating-linear-gradient(90deg,var(--pitch) 0 90px,var(--pitch2) 90px 180px)}
+header .wrap{padding-top:26px;padding-bottom:0}
+header h1{font-size:clamp(38px,7vw,54px)}
+header h1 b{color:var(--acc)}
+header p{margin:8px 0 18px;max-width:62ch;opacity:.92}
+.upd{font-size:14px;opacity:.8;margin:0 0 16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+nav button{flex:none;background:rgba(255,255,255,.12);color:var(--chalk);border-radius:10px 10px 0 0;padding:8px 16px;text-align:left;line-height:1.15}
+nav button small{display:block;font-weight:400;font-size:13px;opacity:.8}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+<div class="wrap">
+<h1>Daily <b>acca</b> picks</h1>
+<p>Real fixtures, real prices, and the reasoning behind every leg. Long shots only, 40/1 or bigger, across football and horse racing. Where a tipster has made a bet365 slip link, one tap loads the whole bet.</p>
+<p class="upd">New bets are added every morning. Results are saved to the page every hour, and live scores refresh every 5 minutes while it's open. Odds move, so check your bet365 slip before you place anything.</p>
+<nav id="tabs" role="tablist"></nav>
+</div>
+</header>
+
+<style>
+main .wrap{padding-top:22px;padding-bottom:28px}
+.dayhead{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:16px}
+.dayhead h2{font-size:32px}
+.dayhead p{margin:0;color:var(--mut)}
+.bets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;align-items:start}
+.bet{background:var(--card);border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+.bh{background:var(--pitch);color:#fff;padding:14px 16px}
+.bh .tag{display:inline-block;font-size:13px;font-weight:600;background:var(--acc);color:#111;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.bh h3{font-size:28px}
+.bh .sub{font-size:14px;opacity:.85;margin-top:2px}
+.nums{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+.nums div{font-size:13px;opacity:.85}
+.nums b{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif;color:var(--acc)}
+.legs{list-style:none;margin:0;padding:0}
+.legs li{padding:12px 16px;border-bottom:1px solid var(--bd)}
+.lt{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pk{font-weight:600}
+.od{font-weight:700;white-space:nowrap}
+.od small{font-weight:400;color:var(--mut);margin-left:4px}
+.mt{font-size:13px;color:var(--mut)}
+.why{font-size:15px;margin:4px 0 0}
+.flag{font-size:13px;color:var(--risk);font-weight:600}
+.bf{padding:12px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--bd)}
+.bf .cp{background:var(--acc);color:#111}
+.bf a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#126e3f;color:#fff;font-weight:600;text-decoration:none}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 18px}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--mut)}
+.sum b{display:block;font:700 28px/1.1 "Barlow Condensed",sans-serif;color:var(--ink)}
+.sum .neg b{color:var(--risk)}.sum .pos b{color:#1a8f4c}
+.st{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.st.W{background:#1a8f4c;color:#fff}.st.L{background:#b3261e;color:#fff}.st.P{background:var(--bd);color:var(--ink)}
+.bh .st{font-size:14px}
+.lbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.lbar button{background:var(--acc);color:#111}
+.lbar span{font-size:14px;color:var(--mut)}
+.lv{font-size:14px;font-weight:600;margin-top:4px}
+.lv.win{color:#1a8f4c}.lv.lose{color:var(--risk)}.lv.wait{color:var(--mut)}
+.st.V{background:var(--acc);color:#111}
+.note{font-size:14px;color:var(--mut);padding:0 16px 12px;margin:0}
+</style>
+<main>
+<div class="wrap" id="day"></div>
+</main>
+
+<style>
+.truth{background:var(--card);border-top:1px solid var(--bd)}
+.truth .wrap{padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.truth h3{font-size:22px;margin-bottom:6px}
+.truth p{margin:0;font-size:15px;color:var(--mut)}
+footer{background:var(--pitch2);color:#dfe9e2;font-size:14px}
+footer .wrap{padding-top:16px;padding-bottom:22px}
+footer a{color:var(--acc)}
+</style>
+<section class="truth">
+<div class="wrap">
+<div><h3>How the picks are made</h3><p>Every leg is a favourite backed by something concrete: recent results, league position, home record or what the team needs from the game. Legs with a real worry attached are flagged in red, so you know which ones to swap out.</p></div>
+<div><h3>Before you place it</h3><p>Team news comes out about an hour before kick-off. Check that the big favourites aren't resting players, especially teams that played in Europe a few days earlier. If bet365's total is a long way off, change a leg.</p></div>
+<div><h3>The honest bit</h3><p>Bookmakers build a margin into every price, so the more legs you add, the further the odds are stacked against you. A 50/1 acca usually wins about 1 time in 70 to 80. Use money you're happy to lose.</p></div>
+</div>
+</section>
+<footer>
+<div class="wrap">18+. Set a weekly limit and stick to it. Free, confidential help: BeGambleAware on 0808 8020 133 or <a href="https://www.begambleaware.org" target="_blank" rel="noopener">begambleaware.org</a>. Block gambling sites with <a href="https://www.gamstop.co.uk" target="_blank" rel="noopener">GAMSTOP</a>.</div>
+</footer>
+
+<script>
+{
+const L={
+nord:{t:"Nordsjælland",p:"to win v KuPS",o:1.14,k:"Thu 8pm · Conference League",r:"They've won their last five, scoring 17 and conceding 2. KuPS are bottom of all 36 teams with one point, their league season finished in November and they're without their captain."},
+atal:{t:"Atalanta",p:"to win v Mjällby",o:1.22,k:"Thu 8pm · Conference League",r:"Atalanta almost certainly need the win to reach the top 8. Mjällby are as good as through even if they lose, and they haven't won in five."},
+frei:{t:"Freiburg",p:"to win at Kauno Žalgiris",o:1.22,k:"Thu 8pm · Conference League",r:"Freiburg are 11 games unbeaten in all competitions. Kauno are 35th of 36 and lost 4-1 at home to Brann."},
+twen:{t:"Twente",p:"to win v Kairat Almaty",o:1.18,k:"Thu 8pm · Conference League",r:"Twente have won both their home games in this competition and want a play-off spot. Kairat lost 3-0 at home last time and were beaten 5-1 by Panathinaikos."},
+braga:{t:"Braga",p:"to win v Egnatia",o:1.22,k:"Thu 8pm · Conference League",r:"At home in Europe they've beaten Gent 2-0 and KuPS 4-0. Egnatia are already safely in the top 24, so they have less to play for."},
+mon:{t:"Monaco",p:"to win by 3+ (-2.5 handicap) v Lincoln",o:1.38,k:"Thu 8pm · Conference League",r:"A plain Monaco win pays almost nothing, so this uses the handicap. Monaco top the table and Lincoln are 34th. Lincoln lost 4-1 to Twente and 4-0 to Midtjylland at home.",f:"Monaco are missing Brunner and Vanderson."},
+jab:{t:"Jablonec",p:"to win v Iberia 1999",o:1.40,k:"Thu 8pm · Conference League",r:"At home they've beaten Lugano 2-0 and held Brighton 0-0. Iberia lost both their away games."},
+ajax:{t:"Ajax",p:"to win v Getafe",o:1.42,k:"Thu 8pm · Conference League",r:"Ajax beat Atalanta 2-0 and Thun 4-0 at home and need the win to stay in the top-8 race. Getafe have one point from their two away games."},
+midt:{t:"Midtjylland",p:"to win v Hajduk Split",o:1.60,k:"Thu 8pm · Conference League",r:"Midtjylland have won their last two away games 2-0 and 4-0. Hajduk have lost three in a row, including 2-0 and 4-0 defeats at home."},
+gent:{t:"Gent",p:"to win v Brann",o:1.62,k:"Thu 8pm · Conference League",r:"Gent are 18th and need points. Brann were beaten 4-1 at home by Aarhus.",f:"Weakest leg. Brann are 9th, above Gent. Drop this one first."},
+cska:{t:"CSKA Sofia",p:"to win v Thun",o:1.65,k:"Thu 8pm · Conference League",r:"Thun lost both their away games, 1-0 at Twente and 4-0 at Ajax. CSKA's two home defeats were by one goal, against Monaco and Trabzonspor.",f:"Two weak teams, so it could be close."},
+brig:{t:"Brighton",p:"to win at Panathinaikos",o:1.85,k:"Thu 8pm · Conference League",r:"Brighton are unbeaten in Europe, with 11 goals scored and 2 conceded. Panathinaikos have lost their last two.",f:"Away in a loud stadium, and they might rotate before Sunday."},
+dg1:{t:"Borac Banja Luka",p:"to score 2+ goals v Riga",k:"Thu 8pm · Conference League",r:"Borac scored at least twice in both their home games in this competition. Riga have let in eight in their last two, six of them to Atalanta."},
+dg2:{t:"Lugano",p:"to score 2+ goals v Sint-Truiden",k:"Thu 8pm · Conference League",r:"Lugano scored three in each of their home games. Sint-Truiden have conceded two or more in eight of their last nine league games."},
+dg3:{t:"Braga v Egnatia",p:"both teams to score",k:"Thu 8pm · Conference League",r:"Both teams have scored in four of Egnatia's five games, and Braga have six goals in their two home games."},
+dg4:{t:"Craiova v Copenhagen",p:"both teams to score",k:"Thu 8pm · Conference League",r:"Craiova have scored in four of their five games, and both teams have scored in three of Copenhagen's five."},
+dg5:{t:"CSKA Sofia v Thun",p:"over 2.5 goals",k:"Thu 8pm · Conference League",r:"Four of CSKA's five group games went over 2.5 goals, as did Thun's last three."},
+dg6:{t:"Gent v Brann",p:"over 2.5 goals",k:"Thu 8pm · Conference League",r:"Gent's last European game had five goals, and Brann's games have averaged 3.4."},
+dg7:{t:"Midtjylland v Hajduk",p:"over 2.5 goals",k:"Thu 8pm · Conference League",r:"Over 2.5 goals came in three of Midtjylland's five games, and Hajduk let in four last week."},
+ab1:{t:"Braga",p:"to win & both teams to score v Egnatia",o:2.875,k:"Thu 8pm · Conference League",r:"Braga have won most of their recent European home games, but their defence has been letting goals in, and Egnatia have scored in four of their five games."},
+ab2:{t:"CSKA Sofia",p:"to win & both teams to score v Thun",o:3.0,k:"Thu 8pm · Conference League",r:"CSKA score freely at home, and Thun have lost every European away game this season while still scoring in most of their matches."},
+ab3:{t:"Gent",p:"to win & both teams to score v Brann",o:2.875,k:"Thu 8pm · Conference League",r:"Gent are solid at home, and Brann's away games tend to be high-scoring."},
+f1:{t:"Ajax",p:"over 2.5 team goals v Getafe",k:"Thu 8pm · Conference League",r:"Ajax have scored three or more in four of their last five home games."},
+f2:{t:"Borac Banja Luka",p:"to win v Riga",k:"Thu 8pm · Conference League",r:"Borac are at home needing a win, and Riga haven't won in three away games."},
+f3:{t:"Universitatea Craiova",p:"to win v Copenhagen",k:"Thu 8pm · Conference League",r:"Craiova are unbeaten in 11 at home, and Copenhagen are badly out of form."},
+f4:{t:"Crewe v Salford",p:"over 3.5 goals",k:"Thu 8pm · League Two",r:"Five of Crewe's last six games had four or more goals."},
+f5:{t:"Crvena Zvezda",p:"to win v Trabzonspor",k:"Thu 8pm · Conference League",r:"Zvezda have won eight of their last nine at home."},
+f6:{t:"Everton",p:"to win & both teams to score at Fleetwood",k:"Thu 8pm · Fleetwood v Everton",r:"Fleetwood score in most games, and Everton haven't kept a clean sheet in six."},
+g1:{t:"Everton",p:"to win & both teams to score at Fleetwood",k:"Thu 8pm",r:"Fleetwood haven't failed to score since early October, and Everton haven't kept a clean sheet in six."},
+g2:{t:"Brighton",p:"to win & both teams to score at Panathinaikos",k:"Thu 8pm · Conference League",r:"Panathinaikos have scored in 14 games in a row, and both teams have scored in all 11 of their European games this season. Brighton have 11 goals in five."},
+g3:{t:"Atalanta",p:"to win & both teams to score v Mjällby",k:"Thu 8pm · Conference League",r:"Atalanta have won five of their last seven. The tipster expects Mjällby to grab a consolation goal."},
+g4:{t:"Universitatea Craiova",p:"to win & both teams to score v Copenhagen",k:"Thu 8pm · Conference League",r:"Craiova are unbeaten in 11 at home and have won their last five. Copenhagen have only failed to score once in Europe."},
+h1:{t:"Borac Banja Luka",p:"to win v Riga",k:"Thu 8pm · Conference League",r:"A home side that needs the win, against a Riga team with no away wins in three."},
+h2:{t:"Crvena Zvezda",p:"to win v Trabzonspor",k:"Thu 8pm · Conference League",r:"Zvezda are very strong at home in Belgrade."},
+h3:{t:"Lugano",p:"to win v Sint-Truiden",k:"Thu 8pm · Conference League",r:"Lugano have a strong home record in all competitions."},
+h4:{t:"Pafos",p:"to win v Hearts",k:"Thu 8pm · Conference League",r:"Hearts have lost both of their away games in the league phase."},
+bd1:{t:"Mardin v Sarıyer",p:"both teams to score",k:"Thu 2pm · Turkey",r:"Picked by BookieBoost's stats model."},
+bd2:{t:"Excelsior v NEC",p:"both teams to score",k:"Thu 5:45pm · Netherlands",r:"Excelsior concede plenty at home but usually score too."},
+bd3:{t:"FC Andorra v Tenerife",p:"both teams to score",k:"Thu 6pm · Spanish cup",r:"Picked by BookieBoost's stats model."},
+bd4:{t:"Wisła Płock v Lech Poznań",p:"both teams to score",k:"Thu 7pm · Poland",r:"Lech score freely, and Płock should get one at home."},
+bd5:{t:"Crewe v Salford",p:"both teams to score",k:"Thu 8pm · League Two",r:"Five of Crewe's last six games had four or more goals."},
+be1:{t:"Cadiz",p:"to win v Sporting Gijon",k:"Thu 6pm · Spanish cup",r:"Home side in a cup tie."},
+be2:{t:"FC Andorra",p:"to win v Tenerife",k:"Thu 6pm · Spanish cup",r:"Home side in a cup tie."},
+be3:{t:"Everton",p:"to win at Fleetwood",k:"Thu 8pm",r:"Premier League side away at a lower-league team."},
+be4:{t:"Real Madrid",p:"to win at Real Ávila",k:"Thu 8pm · Spanish cup",r:"Real Madrid against a lower-league side."},
+be5:{t:"Athletic Bilbao",p:"to win at Granada",k:"Thu 8pm · Spanish cup",r:"Top-flight side away at a second-tier team."},
+r1:{at:"2026-12-17T13:21",sp:"r",res:"W",t:"Merry Away",p:"each way",o:2.0,k:"Ffos Las 1:21pm",r:"Won last time out over this course and distance. Result: won at 11/10."},
+r2:{at:"2026-12-17T15:45",sp:"r",t:"Bredon Hill Dart",p:"each way",o:4.5,k:"Exeter 3:45pm",r:"Won last time out and suits today's conditions."},
+r3:{at:"2026-12-17T17:30",sp:"r",t:"Berkshire Dream",p:"each way",o:4.5,k:"Chelmsford 5:30pm",r:"Won over this course and distance in November."},
+r4:{at:"2026-12-17T20:30",sp:"r",t:"Exotic Baby",p:"each way",o:2.375,k:"Chelmsford 8:30pm",r:"Andy's NAP of the day after two wins in a row."},
+y1:{at:"2026-12-17T13:34",sp:"r",res:"W",t:"Golly Gosh",p:"to win",o:3.5,k:"Catterick 1:34pm",r:"Picked on form. Result: won at 4/1."},
+y2:{res:"L",at:"2026-12-17T13:40",sp:"r",t:"Digger One",p:"to win",o:3.25,k:"Lingfield 1:40pm",r:"Picked on form. Result: finished 2nd."},
+y3:{at:"2026-12-17T14:15",sp:"r",res:"L",t:"Charles Ritz",p:"to win",o:3.5,k:"Exeter 2:15pm",r:"Picked on form. Result: 2nd, beaten by Tommie Beau at 11/1."},
+y4:{at:"2026-12-17T19:30",sp:"r",t:"Red Hat Eagle",p:"to win",o:2.875,k:"Chelmsford 7:30pm",r:"Picked on form."},
+e1:{at:"2026-12-17T13:15",sp:"r",res:"L",t:"Electric Gambler",p:"to win",o:5,k:"Exeter 1:15pm",r:"One of the most-tipped horses in the race. Result: lost, Quickkick won at 8/15."},
+e2:{at:"2026-12-17T14:15",sp:"r",res:"L",t:"Muskoka",p:"to win",o:3.25,k:"Exeter 2:15pm",r:"One of the most-tipped horses on the whole card. Result: lost, Tommie Beau won at 11/1."},
+e3:{res:"W",at:"2026-12-17T14:45",sp:"r",t:"Kingcormac",p:"to win",o:6.5,k:"Exeter 2:45pm",r:"One of the most-tipped horses in the race. Result: won at 11/1."},
+e4:{at:"2026-12-17T15:15",sp:"r",t:"Queens Venture",p:"to win",o:6,k:"Exeter 3:15pm",r:"One of the most-tipped horses in the race."},
+c1:{at:"2026-12-17T17:00",sp:"r",t:"Terry O",p:"to win",o:3.75,k:"Chelmsford 5pm",r:"One of the most-tipped horses in the race."},
+c2:{at:"2026-12-17T17:30",sp:"r",t:"Berkshire Dream",p:"to win",o:4.5,k:"Chelmsford 5:30pm",r:"Won over this course and distance in November, and Andy's Bet Club picked it too."},
+c3:{at:"2026-12-17T18:30",sp:"r",t:"Commander Of Life",p:"to win",o:4,k:"Chelmsford 6:30pm",r:"One of the most-tipped horses in the race."},
+c4:{at:"2026-12-17T19:30",sp:"r",t:"Dark Side Thunder",p:"to win",o:5.5,k:"Chelmsford 7:30pm",r:"One of the most-tipped horses in the race."},
+bb1:{at:"2026-12-17T18:00",sp:"f",t:"Cadiz",p:"to win & both teams to score v Sporting Gijon",k:"Thu 6pm · Spanish cup",r:"A home win where both sides score. This is the most uncertain leg."},
+bb2:{at:"2026-12-17T20:00",sp:"f",t:"Everton",p:"to win & Fleetwood NOT to score",k:"Thu 8pm · Fleetwood v Everton",r:"A Premier League side away at a lower-league team.",f:"Other tipsters point out Fleetwood score in most games and Everton haven't kept a clean sheet in six."},
+bb3:{at:"2026-12-17T20:00",sp:"f",t:"Real Madrid",p:"to win & Real Ávila NOT to score",k:"Thu 8pm · Spanish cup",r:"Real Madrid against a lower-league side, so a win without conceding is the most likely way it goes."},
+bb4:{at:"2026-12-17T20:00",sp:"f",t:"Athletic Bilbao",p:"to win & both teams to score at Granada",k:"Thu 8pm · Spanish cup",r:"The top-flight side away at a second-tier team that should get a goal at home."},
+bc1:{at:"2026-12-17T17:45",sp:"f",t:"NEC Nijmegen",p:"to win & both teams to score at Excelsior",k:"Thu 5:45pm · Netherlands",r:"NEC are the stronger side, and Excelsior usually score at home but concede plenty."},
+bc2:{at:"2026-12-17T18:00",sp:"f",t:"FC Andorra",p:"to win & both teams to score v Tenerife",k:"Thu 6pm · Spanish cup",r:"A home win where both sides score."},
+bc3:{at:"2026-12-17T19:00",sp:"f",t:"Lech Poznań",p:"to win & both teams to score at Wisła Płock",k:"Thu 7pm · Poland",r:"Lech are the stronger side, but Płock should score at home."},
+bc4:{at:"2026-12-17T20:00",sp:"f",t:"Salford City",p:"to win & both teams to score at Crewe",k:"Thu 8pm · League Two",r:"Salford have won 11 of their last 20. Away from home they average 1.8 goals scored and 1.7 conceded, which suits a win where both teams score."},
+rp1:{t:"Ajax",p:"to beat Getafe",k:"Thu 8pm · Conference League",r:"Ajax beat Thun 4-0 at home and have lost only once in the Dutch league this season. Getafe have scored in just one of their last nine."},
+rp2:{t:"CSKA Sofia",p:"to beat Thun",k:"Thu 8pm · Conference League",r:"CSKA need the win to have a real chance of the play-offs. Thun have won only one of their last seven."},
+rp3:{t:"Brighton",p:"to beat Panathinaikos",k:"Thu 8pm · Conference League",r:"Brighton need a result to make sure of the top 8. Panathinaikos have lost their last two in the competition."},
+rp4:{t:"Universitatea Craiova",p:"to beat Copenhagen",k:"Thu 8pm · Conference League",r:"Craiova have won three of their five games. Copenhagen lost to Inter Escaldes and only drew with Lugano."},
+tm1:{t:"Ajax",p:"to win v Getafe",o:1.48,k:"Thu 8pm · Conference League",r:"Ajax have won three of their last four, and Getafe have lost three of their last four."},
+tm2:{t:"Atalanta",p:"to win & over 2.5 goals v Mjällby",o:1.51,k:"Thu 8pm · Conference League",r:"Atalanta are unbeaten in five, and every one of those games had three or more goals. Mjällby have lost their last three."},
+tm3:{t:"CSKA Sofia v Thun",p:"over 2.5 goals",o:1.56,k:"Thu 8pm · Conference League",r:"Three of CSKA's last five had three or more goals, and so did each of Thun's last four."},
+tm4:{t:"Jablonec",p:"to win v Iberia 1999",o:1.45,k:"Thu 8pm · Conference League",r:"Jablonec have won three of their last four, and Iberia haven't won in three."},
+bay:{t:"Bayern Munich",p:"to win v Werder Bremen",o:1.36,k:"Fri 7:30pm · Bundesliga",r:"Bayern have scored in 40 Bundesliga games in a row. They beat Bremen in each of their last four meetings, all by three goals or more."},
+inter:{t:"Inter",p:"to win at Lecce",o:1.30,k:"Fri 7:45pm · Serie A",r:"Inter have scored two or more in each of their last four league games. Lecce are 15th."},
+city:{t:"Man City",p:"to win v Hull",o:1.22,k:"Sat 3pm · Premier League",r:"Home to a newly promoted side, and models give City about a three-in-four chance.",f:"City have drawn four of their last five, and Hull beat Spurs 2-0 on Monday."},
+liv:{t:"Liverpool",p:"to win v Tottenham",o:1.90,k:"Sat 5:30pm · Premier League",r:"At Anfield against a Spurs side that lost 2-0 at Hull on Monday.",f:"Close to a coin flip. Liverpool lost 3-0 at Chelsea earlier this month."},
+barca:{t:"Barcelona",p:"to win v Real Sociedad",o:1.12,k:"Sun · La Liga",r:"Barcelona are champions playing at home, and bet365's price makes them overwhelming favourites."},
+brig2:{t:"Brighton",p:"to win v Ipswich",o:1.38,k:"Sun 2pm · Premier League",r:"Ipswich have lost three in a row, 3-0 to Newcastle, 2-1 at Leeds and 2-0 at Coventry.",f:"Brighton play in Athens on Thursday, so check for rotation."},
+ars:{t:"Arsenal",p:"to win v Man United",o:1.33,k:"Sun 4:30pm · Premier League",r:"Arsenal are clear title favourites and playing at home.",f:"They've drawn their last four league games."},
+real:{t:"Real Madrid",p:"to win at Deportivo",o:1.30,k:"Sun · La Liga",r:"Real are 2nd, and Deportivo are 9th."}
+};
+const D=[
+{id:"thu",date:"2026-12-17",d:"Thu 17",s:"Tonight",h:"Tonight's long shots that load on bet365",n:"Every bet here has a bet365 slip link from the tipster who built it. Tap Load on bet365, then check the slip matches the legs listed before you stake. Biggest odds first.",b:[
+{tag:"Loads on bet365",nm:"BookieBoost 114/1 win & BTTS four-fold",sub:"4 legs · 5:45pm to 8pm",l:["bc1","bc2","bc3","bc4"],t:115,src:{n:"BookieBoost",u:"https://bookieboost.com/bet365-football-accumulators/"},link:{u:"http://link.bookieboost.com/accumulators/106445/link",label:"Load on bet365"},x:"First leg kicks off at 5:45pm, so get it on before then. BookieBoost uses a stats model with no written reasoning, so the notes are mine."},
+{tag:"Loads on bet365",nm:"BookieBoost 59/1 win & BTTS four-fold",sub:"4 legs · 6pm to 8pm",l:["bb1","bb2","bb3","bb4"],t:60,src:{n:"BookieBoost",u:"https://bookieboost.com/bet365-football-accumulators/"},link:{u:"http://link.bookieboost.com/accumulators/106444/link",label:"Load on bet365"},x:"BookieBoost uses a stats model with no written reasoning, so the notes are mine."},
+{tag:"Loads on bet365",nm:"Andy's racing each-way acca, 50/1",sub:"4 horses · first race 1:21pm",l:["r1","r2","r3","r4"],t:51.3,src:{n:"Andy's Bet Club",u:"https://andysbetclub.co.uk/tips/horse-racing/"},link:{u:"https://www.bet365.com/dl/sportsbookredirect/?affiliate=365_03857792&bs=206306526-711858849~1/1~0|206306433-711840202~7/2~0|206306147-711801698~7/2~0|206306218-711808848~11/8~0|&bet=1",label:"Load on bet365"},x:"The link loads all four horses. On the slip, choose Accumulator and tick each way. The first race is 1:21pm, so this has to be on before then."},
+{tag:"Loads on bet365",nm:"GetYourTipsOut Lucky 15, 120/1",sub:"4 horses · first race 1:34pm",l:["y1","y2","y3","y4"],t:121,src:{n:"GetYourTipsOut",u:"https://www.getyourtipsout.co.uk/2026/12/16/thursdays-horse-racing-tips-175/"},link:{u:"https://www.bet365.com/dl/sportsbookredirect?affiliate=365_00952415&bs=206305423-711712104~5/2%7C206306202-711806904~15/8%7C206306393-711835702~5/2%7C206306676-711896009~9/4~10&bet=1",label:"Load on bet365"},x:"120/1 is the payout if all four win. On the slip, choose Lucky 15, which also pays out if only one or two win. The site gives form figures but no written reasons."},
+{tag:"Loads on bet365",nm:"Exeter Lucky 15, about 630/1",sub:"4 horses · first race 1:45pm",l:["e1","e2","e3","e4"],t:634,src:{n:"horseracing.net",u:"https://www.horseracing.net/lucky-15-tips-today"},link:{u:"https://www.horseracing.net/out.php?lt=bslip&url=1&bookie=bet365&ref=x0DdlJmJx8SN-BDN.gzM4ETM.0yNxQjNwMjNwIDfy8SMx4nM!IzNzgTMxcTLwEDN2AzM2AjM8RzL54XOwcTNzgTMxcTLzkzM2AzM2AjM8FzL04HNxUDNzgTMxcTLxkzM2AzM2AjM~MnYmMTNyADOxQDMfVjNz0TZk~2YlRXYpxWamZWY_Q.YlJXakVmcr~2biNHdy~Gcz~Cbk~SbvNmL!YzM0VmYuc.d.~yL6MHc0RHa",label:"Load on bet365"},x:"These are the most-tipped horses at Exeter across racing tipsters. The odds shown are if all four win. Choose Lucky 15 on the slip."},
+{tag:"Loads on bet365",nm:"Chelmsford Lucky 15, about 370/1",sub:"4 horses · evening, first race 5pm",l:["c1","c2","c3","c4"],t:372,src:{n:"horseracing.net",u:"https://www.horseracing.net/lucky-15-tips-today"},link:{u:"https://www.horseracing.net/out.php?lt=bslip&url=1&bookie=bet365&ref=x0DdlJmJy8SO-BDM5YDM4ETM.0iMwIjNwMjNwIDfx8yM-hTM.MDM4ETM.0CM4EjNwMjNwIDfy8yN-hTO2EDM4ETM.0yN0EjNwMjNwIDf08SMx4HN2MTMwgTMxcTLyQTM2AzM2AjM~MnYmMTNyADOxQDMfVjNz0TZk~2YlRXYpxWamZWY_Q.YlJXakVmcr~2biNHdy~Gcz~Cbk~SbvNmL!YzM0VmYuc.d.~yL6MHc0RHa",label:"Load on bet365"},x:"These are the most-tipped horses at tonight's Chelmsford meeting. The odds shown are if all four win. Choose Lucky 15 on the slip."}]},
+{id:"wknd",d:"Weekend",s:"Sat & Sun",h:"Weekend long shots",n:"The weekend's big-odds accas with bet365 links usually come out on Friday or Saturday morning. None are out yet.",b:[]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function frac(d){const x=d-1;let b=[Math.round(x),1],e=9;for(let den=1;den<=20;den++){const n=Math.round(x*den);if(!n)continue;const er=Math.abs(n/den-x);if(er<e-1e-3){e=er;b=[n,den]}}return b[1]===1&&b[0]===1?"Evs":b[0]+"/"+b[1]}
+const tot=b=>b.t||b.l.reduce((a,k)=>a*L[k].o,1);
+const lo=g=>g.o?`${frac(g.o)}<small>${g.o.toFixed(2)}</small>`:"";
+const STAKE=2;
+const RL={W:"Won",L:"Lost",P:"Pending",V:"Live"};
+const bst=b=>b.l.some(k=>L[k].res==="L")?"L":b.l.every(k=>L[k].res==="W")?"W":b.l.some(k=>L[k].live&&L[k].live.status==="live")?"V":"P";
+const badge=r=>`<span class="st ${r}">${RL[r]}</span>`;
+function summ(day){let w=0,l=0,p=0,pr=0;day.b.forEach(b=>{const r=bst(b);if(r==="W"){w++;pr+=STAKE*(tot(b)-1)}else if(r==="L"){l++;pr-=STAKE}else p++});const set=w+l;return `<div class="sum"><div>Bets<b>${day.b.length}</b></div><div>Won<b>${w}</b></div><div>Lost<b>${l}</b></div><div>Pending<b>${p}</b></div><div>Win rate<b>${set?Math.round(100*w/set)+"%":"–"}</b></div><div class="${pr<0?"neg":pr>0?"pos":""}">Profit at £2 a bet<b>${pr<0?"-":""}£${Math.abs(pr).toFixed(2)}</b></div></div>`}
+const big=t=>t>=4?Math.round(t-1)+"/1":frac(t);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const LKEY="acca-live-v1";let LIVE={},lvOn=false,lvMsg="Checking live scores and results…",busy=false,timer=null,S=null,cur="thu";
+try{LIVE=JSON.parse(localStorage.getItem(LKEY)||"{}")}catch(e){}
+try{lvOn=localStorage.getItem("acca-live-on")==="1"}catch(e){}
+function applyLive(){for(const k in LIVE){const g=L[k];if(!g)continue;g.live=LIVE[k];if(LIVE[k].res&&!g.res)g.res=LIVE[k].res}}
+applyLive();
+function liveLine(g){const v=g.live;if(!v||g.res&&!v.res)return "";const r=g.sp==="r";let t="",c="wait";
+if(v.status==="not_started")t=r?"Not off yet":"Not kicked off yet";
+else if(v.status==="live"){if(r)t="Race running now";else{t=`LIVE ${v.minute||""} · ${v.score||"score not found"}`;if(v.state==="winning"){t+=" · Currently winning";c="win"}else if(v.state==="losing"){t+=" · Currently losing";c="lose"}}}
+else if(v.status==="finished"){t=r?(v.detail||"Race finished"):`FT ${v.score||""}`;if(v.state==="won"){c="win";if(!r)t+=" · Won"}else if(v.state==="lost"){c="lose";if(!r)t+=" · Lost"}}
+else t="No live info found yet";
+const ago=v.at?` (checked ${new Date(v.at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})})`:"";
+return `<div class="lv ${c}">${esc(t)}${ago}</div>`}
+function setMsg(m){lvMsg=m;const e=document.getElementById("lvSt");if(e)e.textContent=m}
+async function getS(){if(S)return S;try{S=await self.claude?.use?.("sample")}catch(e){S=null}return S}
+async function refresh(){if(busy)return;
+const s=await getS();if(!s){setMsg("Results update every hour. 5-minute live scores only work when this page is opened inside Claude.");return}
+const now=Date.now();const keys=[...new Set(D.flatMap(d=>d.b.flatMap(b=>b.l)))].filter(k=>{const g=L[k];return g&&g.at&&g.res!=="W"&&g.res!=="L"&&new Date(g.at).getTime()<=now+5*60e3});
+if(!keys.length){setMsg("Nothing in play yet. Checks again every 5 minutes.");return}
+busy=true;setMsg("Checking live scores…");
+try{for(let i=0;i<keys.length;i+=8){const ch=keys.slice(i,i+8);
+const list=ch.map(k=>{const g=L[k];return `- id "${k}": ${g.sp==="r"?"HORSE RACE":"SPORTS MATCH"}: ${g.t} ${g.p} (${g.k}), scheduled ${g.at.replace("T"," ")} UK time`}).join("\n");
+const prompt=`It is now ${new Date().toLocaleString("en-GB",{timeZone:"Europe/London"})} UK time. Search the web for the live or final status of each betting selection below. Use only what you find; never guess a score or result.\n${list}\n\nReturn JSON only, in this shape: {"legs":[{"id":"","status":"not_started|live|finished|unknown","score":"","minute":"","state":"winning|losing|won|lost|unknown","detail":""}]}. For matches: score as home-away, minute like 63' or HT, and state says whether the selection exactly as worded would win if the match ended now (live) or did win (finished). For horse races: status not_started if the race is not off yet, live while it is running, finished once the result is out; state won only if the horse won; detail is one short line such as "Finished 2nd, winner Tommie Beau 11/1", and for each-way selections say if it placed.`;
+const r=await s.json(prompt,{webSearch:true});
+for(const x of (r&&r.legs)||[]){if(!ch.includes(x.id))continue;const fin=x.status==="finished";LIVE[x.id]={status:String(x.status||"unknown"),score:String(x.score||""),minute:String(x.minute||""),state:String(x.state||"unknown"),detail:String(x.detail||""),at:Date.now(),res:fin&&x.state==="won"?"W":fin&&x.state==="lost"?"L":""}}}
+try{localStorage.setItem(LKEY,JSON.stringify(LIVE))}catch(e){}
+applyLive();draw(cur);setMsg("Live scores updated "+new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+". Next check in 5 minutes.")}
+catch(e){const c=e&&e.code;if(c==="not_granted"){lvOn=false;setMsg("Live scores need your permission. Tap the button to allow them.")}else if(c==="rate_limited")setMsg("Too many checks for now. Trying again in 5 minutes.");else setMsg("Couldn't get live scores just now. Trying again in 5 minutes.")}
+finally{busy=false}}
+function startLive(){lvOn=true;try{localStorage.setItem("acca-live-on","1")}catch(e){}clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)refresh()},5*60e3);refresh()}
+function draw(id){
+const day=D.find(x=>x.id===id)||D[0];
+document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===day.id));
+$day.innerHTML=`<div class="dayhead"><h2>${day.h}</h2><p>${day.n}</p></div>${day.date===todayStr()?`<div class="lbar"><button id="lvBtn">Check now</button><span id="lvSt">${esc(lvMsg)}</span></div>`:""}${day.b.length?summ(day)+`<p class="note" style="padding:0 0 14px">Profit counts each bet as a £2 straight accumulator: every leg has to win. Win rate counts settled bets only.</p>`:""}<div class="bets">${day.b.map((b,i)=>{const t=tot(b);return `<article class="bet"><div class="bh"><span class="tag">${b.tag}</span><h3>${b.nm} ${badge(bst(b))}</h3><div class="sub">${b.sub}</div><div class="nums"><div>Odds<b>${big(t)}</b></div><div>£5 returns<b>£${(5*t).toFixed(2)}</b></div><div>Legs<b>${b.l.length}</b></div></div></div><ul class="legs">${b.l.map(k=>{const g=L[k];return `<li><div class="lt"><span class="pk">${esc(g.t)} ${esc(g.p)} ${badge(g.res||(g.live&&g.live.status==="live"?"V":"P"))}</span><span class="od">${lo(g)}</span></div><div class="mt">${esc(g.k)}</div>${liveLine(g)}<p class="why">${esc(g.r)}</p>${g.f?`<div class="flag">Watch out: ${esc(g.f)}</div>`:""}</li>`}).join("")}</ul>${b.x?`<p class="note" style="padding-top:12px">${esc(b.x)}</p>`:""}${b.src?`<p class="note">Picks and reasoning from <a href="${b.src.u}" target="_blank" rel="noopener">${esc(b.src.n)}</a>.</p>`:""}<div class="bf"><button class="cp" data-d="${day.id}" data-i="${i}">Copy selections</button>${b.link?`<a href="${b.link.u}" target="_blank" rel="noopener">${esc(b.link.label)}</a>`:""}${b.link?"":`<a href="https://www.bet365.com" target="_blank" rel="noopener">Open bet365</a>`}</div></article>`}).join("")}</div>`;
+cur=day.id;try{localStorage.setItem("acca-day",day.id)}catch(e){}
+}
+const $day=document.getElementById("day");
+document.getElementById("tabs").innerHTML=D.map(x=>`<button role="tab" data-id="${x.id}">${x.d}<small>${x.s}</small></button>`).join("");
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){location.hash=b.dataset.id;draw(b.dataset.id)}});
+$day.addEventListener("click",async e=>{if(e.target.closest("#lvBtn")){startLive();return}const b=e.target.closest(".cp");if(!b)return;const bet=D.find(x=>x.id===b.dataset.d).b[+b.dataset.i];const txt=`${bet.nm} (about ${big(tot(bet))})\n`+bet.l.map((k,n)=>`${n+1}. ${L[k].t} ${L[k].p}${L[k].o?` (${frac(L[k].o)})`:""}`).join("\n");try{await navigator.clipboard.writeText(txt);b.textContent="Copied"}catch(err){b.textContent="Copy failed"}setTimeout(()=>b.textContent="Copy selections",1800)});
+let start=location.hash.slice(1);if(!D.some(x=>x.id===start)){try{start=localStorage.getItem("acca-day")}catch(e){}}
+draw(D.some(x=>x.id===start)?start:(D.find(x=>x.date===todayStr())||D[0]).id);
+startLive();
+addEventListener("hashchange",()=>draw(location.hash.slice(1)));
+}
+</script>
+</body>
